@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Contact - Inside The Label</title>
+    <meta name="description" content="Inside The Label checks how vague or concrete fashion brands' sustainability language is." />
+    <link href="style.css" rel="stylesheet" type="text/css" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400..700&family=Lexend:wght@300..700&display=swap" rel="stylesheet">
+    <!-- StudentProject popup (same one as my fan-site) -->
+    <link rel="stylesheet" type="text/css" href="popup/SPpopup_green.css" />
+    <script src="popup/studentproject.js" async></script>
+</head>
+
+<body>
+    <div id="top"></div>
+    <div class="wrapper">
+
+        <div id="header">
+            <img src="images/logo.jpg" alt="Inside The Label logo" class="logo" />
+
+            <h1>Inside The Label</h1>
+            <p class="tagline">Green or greenwash? Reading the small print on fashion's sustainability claims</p>
+        </div>
+
+        <div id="navigation">
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="check-a-brand.html">Check a brand</a></li>
+                <li><a href="results.html">Results</a></li>
+                <li><a href="how-it-works.html">How it works</a></li>
+                <li><a href="glossary.html">Greenwash glossary</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html" class="current">Contact</a></li>
+            </ul>
+        </div>
+
+        <div id="all-content">
+            <div id="main-content">
+                <h2>Contact us</h2>
+                <p>Got a question, spotted a mistake, or want us to check a brand? Send us a message and we'll get back
+                    to you.</p>
+
+                <img src="images/contact-laptop.jpg" alt="Hands typing on a laptop" class="content-image" />
+
+                <div id="message-us">
+                    <h3>Send a message</h3>
+                    <!-- mock form: it doesn't send anywhere yet (no server), the button just shows a message -->
+                    <form class="contact" onsubmit="alert('Thanks! This is a student project, so the form does not send anything yet.'); return false;">
+                        <label for="name">Your name</label>
+                        <input type="text" id="name" />
+                        <label for="email">Your email</label>
+                        <input type="email" id="email" />
+                        <label for="topic">What is it about?</label>
+                        <select id="topic">
+                            <option>Suggest a brand</option>
+                            <option>Question about a score</option>
+                            <option>Press</option>
+                            <option>Something else</option>
+                        </select>
+                        <label for="msg">Message</label>
+                        <textarea id="msg" rows="6"></textarea>
+                        <button type="submit">Send</button>
+                    </form>
+                </div>
+
+                <div id="email-us">
+                    <h3>Email</h3>
+                    <p><a href="mailto:hello@insidethelabel.org">hello@insidethelabel.org</a> (mock address)</p>
+                </div>
+
+                <div id="for-brands">
+                    <h3>For brands</h3>
+                    <p>If you think we have misread your page, tell us which page and what we missed. We'll re-check it
+                        and update the score.</p>
+                </div>
+            </div>
+
+            <div id="secondary-content">
+                <h3>On this page</h3>
+                <ul class="sidebar-list">
+                    <li><a href="#message-us">send a message</a></li>
+                    <li><a href="#email-us">email us</a></li>
+                    <li><a href="#for-brands">for brands</a></li>
+                </ul>
+                <img src="images/logo-label.jpg" alt="The Inside The Label logo on a sewn fabric label" class="sidebar-image" />
+            </div>
+
+            <div class="clear"></div>
+        </div>
+
+        <div id="footer">
+            <p>&copy; 2026 Inside The Label. A student project for COMM2754, University of Leeds. <a href="#top">Back to top</a></p>
+        </div>
+
+    </div>
+</body>
+
+</html>

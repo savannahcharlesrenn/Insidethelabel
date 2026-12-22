@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Home - Inside The Label</title>
+    <meta name="description" content="Inside The Label checks how vague or concrete fashion brands' sustainability language is." />
+    <link href="style.css" rel="stylesheet" type="text/css" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400..700&family=Lexend:wght@300..700&display=swap" rel="stylesheet">
+    <!-- StudentProject popup (same one as my fan-site) -->
+    <link rel="stylesheet" type="text/css" href="popup/SPpopup_green.css" />
+    <script src="popup/studentproject.js" async></script>
+</head>
+
+<body>
+    <div id="top"></div>
+    <div class="wrapper">
+
+        <div id="header">
+            <img src="images/logo.jpg" alt="Inside The Label logo" class="logo" />
+
+            <h1>Inside The Label</h1>
+            <p class="tagline">Green or greenwash? Reading the small print on fashion's sustainability claims</p>
+        </div>
+
+        <div id="navigation">
+            <ul>
+                <li><a href="index.html" class="current">Home</a></li>
+                <li><a href="check-a-brand.html">Check a brand</a></li>
+                <li><a href="results.html">Results</a></li>
+                <li><a href="how-it-works.html">How it works</a></li>
+                <li><a href="glossary.html">Greenwash glossary</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </div>
+
+        <div id="all-content">
+            <!-- homepage video: our own loop, saved in the video folder -->
+            <div class="video">
+                <video src="video/loop-1080p.mp4" autoplay muted loop playsinline></video>
+            </div>
+
+            <div id="main-content">
+                <h2>Welcome</h2>
+                <p>Fashion brands love to call themselves "conscious", "responsible" and "kind to the planet". But how
+                    often do they back those words up with numbers, dates and certifications? Inside The Label reads
+                    brands' own sustainability pages so you don't have to, and shows you how much of it is evidence and
+                    how much is just nice-sounding words.</p>
+
+                <img src="images/clothes-rail.jpg" alt="Shirts on a shop rail, one with a 100% recycled swing tag (AI-generated image)" class="content-image" />
+
+                <h3>What is Inside The Label?</h3>
+                <p>Inside The Label is a free tool that gives each brand a <strong>vagueness score</strong> from 0 to 100.
+                    A low score means most of its green claims come with something you could check, like a percentage
+                    or a target year. A high score means it is mostly feel-good language that can't be checked. We
+                    don't say whether a brand is actually sustainable, only how it <em>talks</em> about it.</p>
+
+                <img src="images/care-label.jpg" alt="Close-up of a neck label saying 100% recycled cotton and hemp (AI-generated image)" class="content-image" />
+
+                <h3>How does it work?</h3>
+                <p>A Python program visits each brand's sustainability page, collects the text, and counts two kinds of
+                    words: vague ones like "eco" and "better", and concrete evidence like "58 percent", "by 2030" or a
+                    named certification. The score is the share of vague words. You can read the full method on the
+                    <a href="how-it-works.html">How it works</a> page.</p>
+
+                <div class="card">
+                    <h3>Try it now</h3>
+                    <p>Pick a brand and see its report card: <a href="check-a-brand.html">Check a brand</a></p>
+                </div>
+            </div>
+
+            <div id="secondary-content">
+                <h3>Quick links</h3>
+                <ul class="sidebar-list">
+                    <li><a href="check-a-brand.html">Check a brand</a></li>
+                    <li><a href="results.html">See all the scores</a></li>
+                    <li><a href="glossary.html">Spot a vague claim</a></li>
+                    <li><a href="how-it-works.html">How we score</a></li>
+                </ul>
+
+                <h3>Brands on the rail</h3>
+                <ul class="sidebar-list">
+                    <li><a href="check-a-brand.html#Everlane">Everlane</a></li>
+                    <li><a href="check-a-brand.html#H%26M">H&amp;M</a></li>
+                    <li><a href="check-a-brand.html#New%20Look">New Look</a></li>
+                    <li><a href="check-a-brand.html#Pull%26Bear">Pull&amp;Bear</a></li>
+                    <li><a href="check-a-brand.html#Stella%20McCartney">Stella McCartney</a></li>
+                    <li><a href="check-a-brand.html#Stussy">Stussy</a></li>
+                </ul>
+                <img src="images/logo-label.jpg" alt="The Inside The Label logo on a sewn fabric label" class="sidebar-image" />
+            </div>
+
+            <div class="clear"></div>
+        </div>
+
+
+        <h3>The brands we compare</h3>
+        <div class='grid-logos'>
+            <div><a href="check-a-brand.html#H%26M"><img src="images/logo-hm.png" alt="H&amp;M logo" class="sponsor-logo" /></a></div>
+            <div><a href="check-a-brand.html#Pull%26Bear"><img src="images/logo-pull-and-bear.png" alt="Pull&amp;Bear logo" class="sponsor-logo" /></a></div>
+            <div><a href="check-a-brand.html#New%20Look"><img src="images/logo-new-look.png" alt="New Look logo" class="sponsor-logo" /></a></div>
+            <div><a href="check-a-brand.html#Everlane"><img src="images/logo-everlane.png" alt="Everlane logo" class="sponsor-logo" /></a></div>
+            <div><a href="check-a-brand.html#Stella%20McCartney"><img src="images/logo-stella-mccartney.png" alt="Stella McCartney logo" class="sponsor-logo" /></a></div>
+            <div><a href="check-a-brand.html#Stussy"><img src="images/logo-stussy.png" alt="Stussy logo" class="sponsor-logo" /></a></div>
+        </div>
+        <div id="footer">
+            <p>&copy; 2026 Inside The Label. A student project for COMM2754, University of Leeds. <a href="#top">Back to top</a></p>
+        </div>
+
+    </div>
+</body>
+
+</html>

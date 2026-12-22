@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Results - Inside The Label</title>
+    <meta name="description" content="Inside The Label checks how vague or concrete fashion brands' sustainability language is." />
+    <link href="style.css" rel="stylesheet" type="text/css" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400..700&family=Lexend:wght@300..700&display=swap" rel="stylesheet">
+    <!-- StudentProject popup (same one as my fan-site) -->
+    <link rel="stylesheet" type="text/css" href="popup/SPpopup_green.css" />
+    <script src="popup/studentproject.js" async></script>
+</head>
+
+<body>
+    <div id="top"></div>
+    <div class="wrapper">
+
+        <div id="header">
+            <img src="images/logo.jpg" alt="Inside The Label logo" class="logo" />
+
+            <h1>Inside The Label</h1>
+            <p class="tagline">Green or greenwash? Reading the small print on fashion's sustainability claims</p>
+        </div>
+
+        <div id="navigation">
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="check-a-brand.html">Check a brand</a></li>
+                <li><a href="results.html" class="current">Results</a></li>
+                <li><a href="how-it-works.html">How it works</a></li>
+                <li><a href="glossary.html">Greenwash glossary</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </div>
+
+        <div id="all-content">
+            <div id="main-content">
+                <h2>The results</h2>
+                <p>Six brands in three groups, all checked on 2026-12-21. The average vagueness score
+                    is <strong>40</strong>.</p>
+
+                <table>
+                    <tr><th>Brand</th><th>Group</th><th>Vagueness score</th><th>Vague words</th><th>Evidence</th><th>Words read</th></tr>
+                    <tr><td><a href="check-a-brand.html#New%20Look">New Look</a></td><td>Fast fashion</td><td>100</td><td>8</td><td>0</td><td>178</td></tr>
+                    <tr><td><a href="check-a-brand.html#Stella%20McCartney">Stella McCartney</a></td><td>Sustainability-led</td><td>71</td><td>40</td><td>16</td><td>1722</td></tr>
+                    <tr><td><a href="check-a-brand.html#Pull%26Bear">Pull&amp;Bear</a></td><td>Fast fashion</td><td>50</td><td>8</td><td>8</td><td>2604</td></tr>
+                    <tr><td><a href="check-a-brand.html#H%26M">H&amp;M</a></td><td>Fast fashion</td><td>20</td><td>16</td><td>64</td><td>2402</td></tr>
+                    <tr><td><a href="check-a-brand.html#Everlane">Everlane</a></td><td>Sustainability-led</td><td>0</td><td>0</td><td>1</td><td>282</td></tr>
+                    <tr><td><a href="check-a-brand.html#Stussy">Stussy</a></td><td>Streetwear</td><td>0</td><td>0</td><td>0</td><td>38</td></tr>
+                </table>
+
+                <img src="images/vague_vs_concrete.png" alt="Bar chart of vague words and concrete evidence per 1,000 words for each brand" class="content-image" />
+                <p class="small">Vague words and concrete evidence per 1,000 words. Made in the analysis notebook with matplotlib.</p>
+
+                <h3>What stands out</h3>
+                <ul class="text-list">
+                    <li><strong>New Look</strong> is the vaguest: its short page is all promises ("a force for good")
+                        with no numbers, dates or named standards.</li>
+                    <li><strong>Stella McCartney</strong>, a brand built on sustainability, is the second vaguest. It
+                        names lots of materials, but it uses even more feel-good words like "planet" and
+                        "committed".</li>
+                    <li><strong>Pull&amp;Bear</strong>'s page is about the brand's history. Some of its "evidence" is
+                        about turnover, not the planet, which shows a word counter can be fooled.</li>
+                    <li><strong>H&amp;M</strong> uses lots of percentages and named standards, so it scores lower than
+                        you might expect for fast fashion.</li>
+                    <li><strong>Everlane</strong> and <strong>St&uuml;ssy</strong> both score 0, but not because they are
+                        full of evidence. Everlane's page makes very few claims we could count (one piece of evidence),
+                        and St&uuml;ssy says nothing about sustainability at all. A score of 0 needs reading with the
+                        numbers beside it.</li>
+                </ul>
+
+                <div class="card warning">
+                    <p>Six brands is a small sample, and these are scores for language, not behaviour.</p>
+                </div>
+            </div>
+
+            <div id="secondary-content">
+                <h3>Quick links</h3>
+                <ul class="sidebar-list">
+                    <li><a href="check-a-brand.html">Check a brand</a></li>
+                    <li><a href="results.html">See all the scores</a></li>
+                    <li><a href="glossary.html">Spot a vague claim</a></li>
+                    <li><a href="how-it-works.html">How we score</a></li>
+                </ul>
+                <img src="images/logo-label.jpg" alt="The Inside The Label logo on a sewn fabric label" class="sidebar-image" />
+            </div>
+
+            <div class="clear"></div>
+        </div>
+
+        <div id="footer">
+            <p>&copy; 2026 Inside The Label. A student project for COMM2754, University of Leeds. <a href="#top">Back to top</a></p>
+        </div>
+
+    </div>
+</body>
+
+</html>

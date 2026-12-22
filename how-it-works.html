@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>How it works - Inside The Label</title>
+    <meta name="description" content="Inside The Label checks how vague or concrete fashion brands' sustainability language is." />
+    <link href="style.css" rel="stylesheet" type="text/css" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400..700&family=Lexend:wght@300..700&display=swap" rel="stylesheet">
+    <!-- StudentProject popup (same one as my fan-site) -->
+    <link rel="stylesheet" type="text/css" href="popup/SPpopup_green.css" />
+    <script src="popup/studentproject.js" async></script>
+</head>
+
+<body>
+    <div id="top"></div>
+    <div class="wrapper">
+
+        <div id="header">
+            <img src="images/logo.jpg" alt="Inside The Label logo" class="logo" />
+
+            <h1>Inside The Label</h1>
+            <p class="tagline">Green or greenwash? Reading the small print on fashion's sustainability claims</p>
+        </div>
+
+        <div id="navigation">
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="check-a-brand.html">Check a brand</a></li>
+                <li><a href="results.html">Results</a></li>
+                <li><a href="how-it-works.html" class="current">How it works</a></li>
+                <li><a href="glossary.html">Greenwash glossary</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </div>
+
+        <div id="all-content">
+            <div id="main-content">
+                <h2>How it works</h2>
+                <img src="images/placeholder-laptop-colab.svg" alt="The scraping notebook open in Google Colab" class="content-image" />
+
+                <h3>1. Collecting the text</h3>
+                <p>A Python script (requests and Beautiful Soup, in Google Colab) visited each brand's own public
+                    sustainability page. Before running it, each site's robots.txt was checked by hand to make sure the
+                    pages were allowed. The script said honestly that it was student research, and waited three
+                    seconds between pages. It kept paragraphs of eight words
+                    or more and dropped menus and footers. No personal data was collected.</p>
+                <p>The brands were chosen partly because their pages can be read by a simple script. Some other
+                    brands we tried, such as Zara (through its parent company Inditex) and Veja, refused the script
+                    with an error, or built their pages with JavaScript so the script got an empty page. Notes on
+                    the brands we kept:</p>
+                <ul class="text-list">
+                    <li><strong>Pull&amp;Bear:</strong> its old "Join Life" page now redirects to the shop, so its
+                        brand history page was used.</li>
+                    <li><strong>Everlane:</strong> some of its figures are drawn as graphics, so the script got the
+                        sentence without the number.</li>
+                    <li><strong>Stüssy:</strong> has no sustainability page, so its customer-support page was used.
+                        Saying nothing is the finding.</li>
+                </ul>
+
+                <h3>2. The vagueness score</h3>
+                <p>Based on TerraChoice's "sin of vagueness" and the UK Competition and Markets Authority's guidance on
+                    green claims, every page was checked against two lists of words (see the
+                    <a href="glossary.html">glossary</a>).</p>
+                <div class="card">
+                    <p><strong>Vagueness score = vague words &divide; (vague words + concrete evidence) &times; 100</strong></p>
+                    <p>0 means every claim comes with evidence. 100 means it is all feel-good language.</p>
+                </div>
+
+                <h3>3. The fabric swatch</h3>
+                <p>Each brand gets a woven swatch drawn with p5.js. The share of loose, fraying threads is the
+                    vagueness score, and map() sets how much they wobble. The colour comes from TextBlob sentiment:
+                    warmer means more upbeat wording.</p>
+
+                <h3>4. Limits (please read)</h3>
+                <ul class="text-list">
+                    <li>This measures <strong>language, not behaviour</strong>. A low score does not mean a brand is
+                        sustainable; it just writes in numbers.</li>
+                    <li>A brand could "game" the score by adding figures. A computer counting words does not
+                        understand them (Crawford's "Clever Hans" problem).</li>
+                    <li>The word lists are my own choices. Different lists would give different scores.</li>
+                    <li>Only one or two pages per brand were read, on one day. Pages change.</li>
+                    <li>Six brands is a tiny sample. The average is only the average of these six.</li>
+                    <li>A brand that says nothing green (Stüssy) scores 0, the same as a brand where every claim has
+                        evidence. The report card points this out.</li>
+                </ul>
+
+                <h3>5. Code and data</h3>
+                <p>The website reads one small file, data/brands.csv, made by the analysis notebook. It loads it with PapaParse, the same way as the Week 4 workshop. The full scraped
+                    text is kept for research and is not republished here.</p>
+            </div>
+
+            <div id="secondary-content">
+                <h3>On this page</h3>
+                <ul class="sidebar-list">
+                    <li>1. Collecting the text</li>
+                    <li>2. The vagueness score</li>
+                    <li>3. The fabric swatch</li>
+                    <li>4. Limits</li>
+                    <li>5. Code and data</li>
+                </ul>
+                <h3>Quick links</h3>
+                <ul class="sidebar-list">
+                    <li><a href="check-a-brand.html">Check a brand</a></li>
+                    <li><a href="results.html">See all the scores</a></li>
+                    <li><a href="glossary.html">Spot a vague claim</a></li>
+                    <li><a href="how-it-works.html">How we score</a></li>
+                </ul>
+                <img src="images/logo-label.jpg" alt="The Inside The Label logo on a sewn fabric label" class="sidebar-image" />
+            </div>
+
+            <div class="clear"></div>
+        </div>
+
+        <div id="footer">
+            <p>&copy; 2026 Inside The Label. A student project for COMM2754, University of Leeds. <a href="#top">Back to top</a></p>
+        </div>
+
+    </div>
+</body>
+
+</html>

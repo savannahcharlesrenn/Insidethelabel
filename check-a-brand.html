@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Check a brand - Inside The Label</title>
+    <meta name="description" content="Inside The Label checks how vague or concrete fashion brands' sustainability language is." />
+    <link href="style.css" rel="stylesheet" type="text/css" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400..700&family=Lexend:wght@300..700&display=swap" rel="stylesheet">
+    <!-- StudentProject popup (same one as my fan-site) -->
+    <link rel="stylesheet" type="text/css" href="popup/SPpopup_green.css" />
+    <script src="popup/studentproject.js" async></script>
+</head>
+
+<body>
+    <div id="top"></div>
+    <div class="wrapper">
+
+        <div id="header">
+            <img src="images/logo.jpg" alt="Inside The Label logo" class="logo" />
+
+            <h1>Inside The Label</h1>
+            <p class="tagline">Green or greenwash? Reading the small print on fashion's sustainability claims</p>
+        </div>
+
+        <div id="navigation">
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="check-a-brand.html" class="current">Check a brand</a></li>
+                <li><a href="results.html">Results</a></li>
+                <li><a href="how-it-works.html">How it works</a></li>
+                <li><a href="glossary.html">Greenwash glossary</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </div>
+
+        <div id="all-content">
+            <div id="main-content">
+                <h2>Check a brand</h2>
+                <p>Type a brand name, or click one of the tags on the rail. The longer and more orange the tag, the
+                    vaguer the brand's sustainability page.</p>
+
+                <!-- 1. The search box. The datalist gives autocomplete suggestions (filled in by app.js) -->
+                <form id="search-form">
+                    <label for="brand-input">Brand name</label>
+                    <input id="brand-input" list="brand-list" placeholder="e.g. H&amp;M" autocomplete="off" />
+                    <datalist id="brand-list"></datalist>
+                    <button type="submit">Look inside</button>
+                </form>
+
+                <!-- 2. "The rail": every analysed brand, like clothes on a rail -->
+                <h3>On the rail</h3>
+                <div id="rail" class="rail"></div>
+
+                <!-- 3. Message area (loading, errors, brand not found) -->
+                <p id="message"></p>
+
+                <!-- 4. The report card, hidden until a brand is chosen -->
+                <div id="report" style="display: none;">
+                    <p class="group-name" id="r-group"></p>
+                    <h2 id="r-brand"></h2>
+                    <p><span id="r-score" class="score"></span> / 100 vagueness</p>
+                    <p id="r-compare"></p>
+                    <div class="meter"><div id="r-meter" class="meter-fill"></div><div id="r-avg" class="meter-avg"></div></div>
+                    <p class="small">0 = every claim has evidence. 100 = all vague. The dark line is the average.</p>
+                    <div id="swatch"></div>
+                    <p class="small">The swatch is the brand's "fabric": tight threads are evidence, loose fraying
+                        threads are vague words.</p>
+
+                    <div class="care-label">
+                        <h3>Care label: its most-used words</h3>
+                        <ul id="r-words"></ul>
+                    </div>
+
+                    <h3>Vague words it uses</h3>
+                    <ul id="r-vague" class="chips"></ul>
+                    <h3>Concrete evidence it gives</h3>
+                    <ul id="r-concrete" class="chips"></ul>
+                    <p class="small" id="r-counts"></p>
+
+                    <div class="quote">
+                        <h3>Its vaguest sentence</h3>
+                        <p id="r-ex-vague"></p>
+                    </div>
+                    <div class="quote concrete">
+                        <h3>Its most concrete sentence</h3>
+                        <p id="r-ex-concrete"></p>
+                    </div>
+
+                    <p class="small" id="r-note"></p>
+                    <p>Sources (checked <span id="r-date"></span>):</p>
+                    <ul id="r-sources" class="sources"></ul>
+                </div>
+
+                <div class="card warning">
+                    <p>This measures the <strong>language</strong> on each brand's own pages, not whether the brand is
+                        actually sustainable. <a href="how-it-works.html">Read the limits.</a></p>
+                </div>
+            </div>
+
+            <div id="secondary-content">
+                <h3>Brands</h3>
+                <ul class="sidebar-list">
+                    <li><a href="#Everlane" onclick="lookUp('Everlane')">Everlane</a></li>
+                    <li><a href="#H%26M" onclick="lookUp('H&amp;M')">H&amp;M</a></li>
+                    <li><a href="#New%20Look" onclick="lookUp('New Look')">New Look</a></li>
+                    <li><a href="#Pull%26Bear" onclick="lookUp('Pull&amp;Bear')">Pull&amp;Bear</a></li>
+                    <li><a href="#Stella%20McCartney" onclick="lookUp('Stella McCartney')">Stella McCartney</a></li>
+                    <li><a href="#Stussy" onclick="lookUp('Stussy')">Stussy</a></li>
+                </ul>
+                <h3>Can't find a brand?</h3>
+                <p>We only show brands we have already analysed. <a href="contact.html">Suggest one</a>.</p>
+                <img src="images/logo-label.jpg" alt="The Inside The Label logo on a sewn fabric label" class="sidebar-image" />
+            </div>
+
+            <div class="clear"></div>
+        </div>
+
+        <div id="footer">
+            <p>&copy; 2026 Inside The Label. A student project for COMM2754, University of Leeds. <a href="#top">Back to top</a></p>
+        </div>
+
+    </div>
+
+    <!-- PapaParse reads the CSV file (same as Week 4), p5.js draws the fabric swatch, then my own scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.4/p5.min.js"></script>
+    <script src="js/swatch.js"></script>
+    <script src="js/app.js"></script>
+</body>
+
+</html>
