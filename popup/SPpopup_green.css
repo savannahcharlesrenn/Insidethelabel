@@ -1,0 +1,61 @@
+/* styles for the student project popup (popup/studentproject.js) */
+.cookieConsentContainer {
+    z-index: 999;
+    width: 350px;
+    min-height: 20px;
+    box-sizing: border-box;
+    padding: 25px;
+    background: #1b2c24;
+    overflow: hidden;
+    position: fixed;
+    bottom: 30px;
+    left: 30px;
+    display: none;
+    border: solid 2px #f1ebe0;
+}
+
+.cookieConsentContainer .cookieTitle a {
+    font-family: "Bodoni Moda", serif;
+    color: #f1ebe0;
+    font-size: 22px;
+    line-height: 26px;
+    display: block;
+}
+
+.cookieConsentContainer .cookieDesc p {
+    margin: 10px 0 0 0;
+    padding: 0;
+    color: #f1ebe0;
+    font-size: 14px;
+    line-height: 20px;
+}
+
+.cookieConsentContainer .cookieDesc a {
+    color: #f1ebe0;
+    text-decoration: underline;
+}
+
+.cookieConsentContainer .cookieButton a {
+    display: inline-block;
+    color: #1b2c24;
+    font-size: 14px;
+    font-weight: bold;
+    margin-top: 14px;
+    background: #f1ebe0;
+    padding: 10px 20px;
+    cursor: pointer;
+}
+
+.cookieConsentContainer .cookieButton a:hover {
+    background: #a0522d;
+    color: #f1ebe0;
+    text-decoration: none;
+}
+
+@media (max-width: 480px) {
+    .cookieConsentContainer {
+        bottom: 0;
+        left: 0;
+        width: 100%;
+    }
+}
