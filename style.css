@@ -16,7 +16,7 @@ body {
     font-family: "Lexend", sans-serif;
     line-height: 1.5;
     color: #222222;
-    background-color: #f1ebe0;
+    background-color: #8a9a7b;
 }
 
 
@@ -113,7 +113,7 @@ a:hover {
 #secondary-content {
     width: 20%;
     float: left;
-    background-color: #ece4d6;
+    background-color: #e8dcc8;
     padding: 10px;
     border-left: solid 2px #1b2c24;
 }
@@ -222,7 +222,7 @@ th {
 
 /* search box */
 #search-form {
-    background-color: #ece4d6;
+    background-color: #e8dcc8;
     padding: 15px;
     margin-bottom: 20px;
 }
@@ -333,7 +333,7 @@ th {
 .meter {
     position: relative;
     height: 14px;
-    background-color: #ece4d6;
+    background-color: #e8dcc8;
     margin: 10px 0 5px 0;
 }
 

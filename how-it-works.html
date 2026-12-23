@@ -43,15 +43,12 @@
         <div id="all-content">
             <div id="main-content">
                 <h2>How it works</h2>
-                <img src="images/placeholder-laptop-colab.svg" alt="The scraping notebook open in Google Colab" class="content-image" />
+                
 
                 <h3>1. Collecting the text</h3>
-                <p>A Python script (requests and Beautiful Soup, in Google Colab) visited each brand's own public
-                    sustainability page. Before running it, each site's robots.txt was checked by hand to make sure the
-                    pages were allowed. The script said honestly that it was student research, and waited three
-                    seconds between pages. It kept paragraphs of eight words
-                    or more and dropped menus and footers. No personal data was collected.</p>
-                <p>The brands were chosen partly because their pages can be read by a simple script. Some other
+                <p>To get the words from each of the brands' websites I used Python in Google Colab. I made sure to check each site's robots.txt before the scrape, then I added delays between pages and only kept paragraphs of 15 words or more.</p>
+<p>But why 15? Very small bits of text are often just menus, buttons or messages about cookies, not real bits of information. The con is that it is easy to lose a small but useful claim on sustainability. In the end I had 172 paragraphs.</p>
+<p>The brands were chosen partly because their pages can be read by a simple script. Some other
                     brands we tried, such as Zara (through its parent company Inditex) and Veja, refused the script
                     with an error, or built their pages with JavaScript so the script got an empty page. Notes on
                     the brands we kept:</p>
@@ -69,29 +66,22 @@
                     green claims, every page was checked against two lists of words (see the
                     <a href="glossary.html">glossary</a>).</p>
                 <div class="card">
-                    <p><strong>Vagueness score = vague words &divide; (vague words + concrete evidence) &times; 100</strong></p>
-                    <p>0 means every claim comes with evidence. 100 means it is all feel-good language.</p>
-                </div>
+<p><strong>Vagueness score = vague words &divide; (vague words + concrete evidence) &times; 100</strong></p>
+<p>A score of 0 means no vague words were found. A score of 100 means there was no evidence to support the claims.</p>
+</div>
+<p>This works by looking for vague words, such as "conscious" or "planet", along with any concrete evidence, like dates, percentages or certifications a brand may have received. The score shows how much of that total is made up of vague words.</p>
+<p>In my word list I removed three words, "sustainable", "mindful" and "passionate", and then added "future generations". This was done to see whether the results would change. "Sustainable" is such a core word on a brand's sustainability page that I wanted to see if removing it would drastically change the results. However, it did not.</p>
 
-                <h3>3. The fabric swatch</h3>
+<h3>3. The fabric swatch</h3>
                 <p>Each brand gets a woven swatch drawn with p5.js. The share of loose, fraying threads is the
                     vagueness score, and map() sets how much they wobble. The colour comes from TextBlob sentiment:
                     warmer means more upbeat wording.</p>
 
                 <h3>4. Limits (please read)</h3>
-                <ul class="text-list">
-                    <li>This measures <strong>language, not behaviour</strong>. A low score does not mean a brand is
-                        sustainable; it just writes in numbers.</li>
-                    <li>A brand could "game" the score by adding figures. A computer counting words does not
-                        understand them (Crawford's "Clever Hans" problem).</li>
-                    <li>The word lists are my own choices. Different lists would give different scores.</li>
-                    <li>Only one or two pages per brand were read, on one day. Pages change.</li>
-                    <li>Six brands is a tiny sample. The average is only the average of these six.</li>
-                    <li>A brand that says nothing green (Stüssy) scores 0, the same as a brand where every claim has
-                        evidence. The report card points this out.</li>
-                </ul>
+<p>Although this project does well at collecting information and organising the data, there is a clear limit. The vagueness score cannot answer whether these brands are really sustainable. It looks at what brands write on their sustainability pages, not how they really behave.</p>
+<p>A computer can organise and count words, but it cannot literally understand them.</p>
 
-                <h3>5. Code and data</h3>
+<h3>5. Code and data</h3>
                 <p>The website reads one small file, data/brands.csv, made by the analysis notebook. It loads it with PapaParse, the same way as the Week 4 workshop. The full scraped
                     text is kept for research and is not republished here.</p>
             </div>
